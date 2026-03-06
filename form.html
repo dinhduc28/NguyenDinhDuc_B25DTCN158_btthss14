@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form id="form">
+        <input id="username" type="text" placeholder="Nhập họ và tên">
+        <input id="email" type="text" placeholder="nhập email">
+        <button type="button">đóng</button>
+        <button type="reset">Gửi</button>
+        <button type="reset">reset</button>
+
+    </form>
+
+    <script>
+        // lấy ra các phần tử html
+        const formElement=document.querySelector("#form")
+        const userNameElement=document.querySelector("#username")
+        const emailInputElement=document.querySelector("#email")
+        userNameElement.addEventListener("input",(e)=>{
+            console.log(e.target.value);
+            
+        })
+        formElement.addEventListener("submit",()=>{
+            event.preventDefault();
+            // ngăn chặn sự kiện mặc định của form (load lại trang sau khi summit)
+           // lấy ra giá trị của 2 ô input
+           console.log(userNameElement.value);
+           console.log(emailInputElement.value);
+
+           const user={
+            username:userNameElement.value,
+            email:emailInputElement.value,
+           };
+           
+            
+        });
+    </script>
+</body>
+</html>
